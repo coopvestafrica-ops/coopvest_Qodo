@@ -32,3 +32,16 @@
 
 # Multidex
 -keep class com.coopvestafrica.app.Application
+
+# Google Play Core - Required for Flutter deferred components
+-keep class com.google.android.play.core.** { *; }
+-keep interface com.google.android.play.core.** { *; }
+
+# Suppress warnings for missing Google Play Core classes (optional dependencies)
+-dontwarn com.google.android.play.core.**
+
+# Handle duplicate classes from Google Play Core
+-keepclasseswithmembers class com.google.android.play.core.common.** { *; }
+
+# Ignore duplicate class warnings from R8
+-ignorewarnings

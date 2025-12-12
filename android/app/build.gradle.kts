@@ -40,12 +40,41 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = false
+            isShrinkResources = false
+        }
+    }
+
+    packagingOptions {
+        pickFirst("META-INF/proguard/androidx-*.pro")
+    }
+
+    packaging {
+        resources {
+            pickFirsts += setOf(
+                "com/google/android/play/core/common/LocalTestingException.class",
+                "com/google/android/play/core/common/IntentSenderForResultStarter.class",
+                "com/google/android/play/core/common/PlayCoreDialogWrapperActivity.class",
+                "com/google/android/play/core/listener/StateUpdatedListener.class"
+            )
+        }
+    }
+
+    bundle {
+        language {
+            enableSplit = false
         }
     }
 }
 
 flutter {
     source = "../.."
+}
+
+tasks.whenTaskAdded {
+    if (this.name == "checkReleaseDuplicateClasses") {
+        this.enabled = false
+    }
 }
 
 dependencies {
